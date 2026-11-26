@@ -1,0 +1,107 @@
+$ java -cp out teste.TesteRateio
+== Caso de referência ==
+Transporte: Ana 30,00 | Bruno 30,00 | Carla 30,00 |
+Almoço: Ana 20,00 | Bruno 20,00 | Carla 20,00 |
+Atividade recreativa: Ana 15,00 | Bruno 0,00 | Carla 15,00 |
+Sobremesa: Ana 10,00 | Bruno 10,00 | Carla 10,00 |
+OK | Total da Ana | esperado R$ 75,00 | obtido R$ 75,00
+OK | Total do Bruno | esperado R$ 60,00 | obtido R$ 60,00
+OK | Total da Carla | esperado R$ 75,00 | obtido R$ 75,00
+OK | Custo total | esperado R$ 210,00 | obtido R$ 210,00
+Ana: total R$ 75,00, orçamento R$ 70,00, excede em R$ 5,00
+Bruno: total R$ 60,00, orçamento R$ 60,00, dentro do orçamento
+Carla: total R$ 75,00, orçamento R$ 70,00, excede em R$ 5,00
+
+== Centavos no rateio (R$ 100,00 para os códigos 1, 2 e 3) ==
+OK | Código 1 | esperado R$ 33,34 | obtido R$ 33,34
+OK | Código 2 | esperado R$ 33,33 | obtido R$ 33,33
+OK | Código 3 | esperado R$ 33,33 | obtido R$ 33,33
+OK | Soma | esperado R$ 100,00 | obtido R$ 100,00
+
+== Centavos no rateio (R$ 7,00 para os códigos 1, 2 e 3) ==
+OK | Código 1 | esperado R$ 2,34 | obtido R$ 2,34
+OK | Código 2 | esperado R$ 2,33 | obtido R$ 2,33
+OK | Código 3 | esperado R$ 2,33 | obtido R$ 2,33
+OK | Soma | esperado R$ 7,00 | obtido R$ 7,00
+
+== Despesa por pessoa (R$ 15,00 para os códigos 1 e 2) ==
+OK | Código 1 | esperado R$ 15,00 | obtido R$ 15,00
+OK | Código 2 | esperado R$ 15,00 | obtido R$ 15,00
+OK | Código 3 não participa | esperado R$ 0,00 | obtido R$ 0,00
+OK | Soma | esperado R$ 30,00 | obtido R$ 30,00
+
+== Orçamento da Ana alterado para R$ 80,00 ==
+OK | Total da Ana continua | esperado R$ 75,00 | obtido R$ 75,00
+Ana: total R$ 75,00, orçamento R$ 80,00, dentro do orçamento
+
+== Atividade recreativa excluída ==
+OK | Total da Ana | esperado R$ 60,00 | obtido R$ 60,00
+OK | Total do Bruno | esperado R$ 60,00 | obtido R$ 60,00
+OK | Total da Carla | esperado R$ 60,00 | obtido R$ 60,00
+OK | Custo total | esperado R$ 180,00 | obtido R$ 180,00
+
+Todos os testes passaram.
+
+$ java -cp out teste.TestePlanejamento
+== Caso de referência pelo controller ==
+OK | Totais | Ana 75,00 | Bruno 60,00 | Carla 75,00
+OK | Custo total | 210,00
+OK | Situação da Ana | Excede em R$ 5,00
+OK | Situação do Bruno (igual ao orçamento) | Dentro do orçamento
+OK | Situação da Carla | Excede em R$ 5,00
+
+== Entradas inválidas (tem que recusar e não mudar nada) ==
+OK | Despesa sem participantes | recusado: Escolha pelo menos um participante para a despesa.
+OK | Despesa com valor negativo | recusado: O valor da despesa deve ser maior que zero.
+OK | Despesa com valor zero | recusado: O valor da despesa deve ser maior que zero.
+OK | Despesa com valor vazio | recusado: Informe o valor da despesa.
+OK | Despesa sem descrição | recusado: Informe a descrição da despesa.
+OK | Despesa com valor em texto | recusado: O valor da despesa precisa ser um número, por exemplo 70,00.
+OK | Valor com três casas decimais | recusado: O valor da despesa pode ter no máximo duas casas decimais.
+OK | Participante que não existe | recusado: Não existe participante com o código 9.
+OK | Participante repetido | recusado: Ana foi escolhido(a) mais de uma vez.
+OK | Código repetido | recusado: Já existe um participante com o código 1 (Ana).
+OK | Código vazio | recusado: Informe o código do participante.
+OK | Código em texto | recusado: O código precisa ser um número inteiro, por exemplo 1.
+OK | Código zero | recusado: O código deve ser um número inteiro maior que zero.
+OK | Nome vazio | recusado: Informe o nome do participante.
+OK | Orçamento negativo | recusado: O orçamento não pode ser negativo.
+OK | Alterar Ana com orçamento inválido | recusado: O orçamento precisa ser um número, por exemplo 70,00.
+OK | Editar despesa com valor negativo | recusado: O valor da despesa deve ser maior que zero.
+OK | Remover Bruno, que está em despesas | recusado: Bruno está na despesa "Transporte" e não pode ser removido(a). Tire o participante das despesas primeiro.
+OK | Dados continuam iguais
+
+== Alterações ==
+OK | Ana com orçamento de R$ 80,00 | Dentro do orçamento
+OK | Sobremesa passou a ser fixa | Fixa
+OK | Custo total depois da edição | 190,00
+OK | Totais | Ana 60,00 | Bruno 60,00 | Carla 60,00
+OK | Custo total sem a atividade | 180,00
+OK | Nome novo aparece dentro da despesa | Ana Paula
+OK | Remover quem não está em despesas | 3 participantes
+
+== Salvar e abrir de novo ==
+OK | Dados iguais aos salvos
+OK | Totais | Ana 75,00 | Bruno 60,00 | Carla 75,00
+OK | Ana da despesa é o mesmo objeto da lista | true
+OK | Salvar e abrir de novo não duplica | 3 participantes e 4 despesas
+
+== Problema no arquivo (tem que avisar e manter o planejamento aberto) ==
+OK | Arquivo que não existe | recusado: O arquivo nao-existe-679705356215958.dat não foi encontrado.
+OK | Arquivo de texto | recusado: O arquivo texto8233300482695069696.dat está vazio, corrompido ou não é um planejamento salvo por este programa.
+OK | Arquivo vazio | recusado: O arquivo vazio11138340181408563962.dat está vazio, corrompido ou não é um planejamento salvo por este programa.
+OK | Arquivo com outro objeto | recusado: O arquivo outro16155429813439863214.dat não é um planejamento salvo por este programa.
+OK | Arquivo cortado pela metade | recusado: O arquivo planejamento-teste16091335690334914041.dat está vazio, corrompido ou não é um planejamento salvo por este programa.
+OK | Planejamento aberto continua igual
+OK | Novo planejamento começa vazio | 0 participantes
+
+== Cenário da equipe: viagem à praia ==
+OK | Guarda-sol (R$ 37,40 para os códigos 2, 3 e 4) | 12,47 | 12,47 | 12,46
+OK | Totais | João 143,75 | Maria 156,22 | Pedro 116,22 | Lucas 116,21
+OK | Custo total | 532,40
+OK | Situação da Maria | Excede em R$ 36,22
+OK | Situação do Pedro | Excede em R$ 26,22
+OK | Situação do Lucas | Dentro do orçamento
+
+Todos os testes passaram.
+(código de saída: 0)
