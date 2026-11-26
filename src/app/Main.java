@@ -20,7 +20,7 @@ public class Main {
             TelaPrincipal tela = new TelaPrincipal(controller);
             tela.setVisible(true);
 
-            // dá para passar um arquivo .dat para já abrir: java -cp out app.Main dados/passeio.dat
+            // dá para passar um arquivo .dat para já abrir: java -cp out app.Main dados/passeio-da-turma.dat
             if (args.length > 0) {
                 tela.abrir(new File(args[0]));
             }
